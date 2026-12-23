@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   // 再點一次書籤:開啟/關閉已存在的視窗
-  if (window.__gradeFill) { window.__gradeFill(); return; }
+  if (window.__gradeFill103) { window.__gradeFill103(); return; }
   var KEY = 'gradeFill:';
   function GM_getValue(k, def) { try { var v = localStorage.getItem(KEY + k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
   function GM_setValue(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
@@ -54,7 +54,7 @@
   var head = h('div', { id: 'head' });
   var miniBtn = h('button', { title: '收合/展開' }, '–');
   var closeBtn = h('button', { title: '關閉 (再點書籤可重新開啟)' }, '×');
-  head.append(h('b', {}, '成績自動填入 v5.2'), miniBtn, closeBtn);
+  head.append(h('b', {}, '成績自動填入 V1.03'), miniBtn, closeBtn);
   var body = h('div', { id: 'body' });
   var ta = h('textarea', { placeholder: '座號,分數(一行一位)\n1,85\n2,92.5\n\n或只貼分數,從點選的格子往下填' });
   var row = h('div', { 'class': 'row' });
@@ -65,6 +65,10 @@
   body.append(ta, row, msg);
   box.append(head, body);
   root.appendChild(box);
+  // 移除舊版懸浮視窗,避免誤用舊版
+  Array.from(document.documentElement.children).forEach(function (c) {
+    if (c.shadowRoot && c.shadowRoot.querySelector('#box #go')) c.remove();
+  });
   document.documentElement.appendChild(host);
 
   // ───── 視窗狀態(各分頁共用)─────
@@ -82,7 +86,7 @@
 
   miniBtn.onclick = function () { save({ mini: !state.mini }); };
   closeBtn.onclick = function () { save({ open: false }); };
-  window.__gradeFill = toggle;
+  window.__gradeFill103 = toggle;
   addEventListener('keydown', function (e) {
     if (e.altKey && e.code === 'KeyG') { e.preventDefault(); toggle(); }
   }, true);
