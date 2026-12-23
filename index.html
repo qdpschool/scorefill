@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>成績自動填入工具V1.04</title>
+<title>成績自動填入工具</title>
 <style>
   :root { color-scheme: light dark; --bg:#f4f8f7; --fg:#243036; --accent:#0f766e; --line:#c9dcd9; }
   @media (prefers-color-scheme: dark) { :root { --bg:#152022; --fg:#e4eeec; --line:#32494c; } }
@@ -16,7 +16,7 @@
 </head>
 <body>
 <main>
-  <h1>成績自動填入工具V1.04</h1>
+  <h1>成績自動填入工具</h1>
   <p>把座號和分數貼進懸浮視窗,自動填入成績系統。適用電腦版 Chrome、Edge。</p>
 
   <h2>第一次使用(只需做一次)</h2>
@@ -32,14 +32,19 @@
     <li>貼上資料,按「開始填入」。格式為 <code>1,85</code>,或一行一個分數。</li>
     <li>全部核對後,再按系統的儲存。</li>
   </ol>
-  <p>換頁或重新整理後,再點一次書籤即可。用完請按「清除資料」。</p>
+  <p>換頁或重新整理後,再點一次書籤即可。關閉視窗會清除貼上的成績;公用電腦用完請登出系統。改版時請重新拖一次書籤。</p>
 <script>
-  var src = new URL('grade-fill.js', location.href).href;
+  // 安裝時就把完整程式放進書籤,之後執行不再連到外部下載程式
   var link = document.getElementById('bm');
-  link.href = "javascript:(function(){var s=document.createElement('script');s.src='" + src +
-    "?'+Date.now();s.onerror=function(){alert('載入失敗,此網站可能禁止外部程式')};document.body.appendChild(s)})();";
   link.onclick = function (e) { e.preventDefault(); alert('請把按鈕拖到書籤列,再到成績系統點它。'); };
+  fetch('grade-fill.js', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (code) {
+    link.href = 'javascript:' + encodeURIComponent(code);
+  }).catch(function () { link.textContent = '載入失敗,請重新整理'; });
 </script>
+
 </main>
 </body>
 </html>

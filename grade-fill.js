@@ -55,7 +55,7 @@
   var head = h('div', { id: 'head' });
   var miniBtn = h('button', { title: '收合/展開' }, '–');
   var closeBtn = h('button', { title: '關閉 (再點書籤可重新開啟)' }, '×');
-  head.append(h('b', {}, '成績自動填入 V1.04'), miniBtn, closeBtn);
+  head.append(h('b', {}, '成績自動填入 V1.05'), miniBtn, closeBtn);
   var body = h('div', { id: 'body' });
   var ta = h('textarea', { placeholder: '座號,分數(一行一位)\n1,85\n2,92.5\n\n或只貼分數,從點選的格子往下填' });
   var row = h('div', { 'class': 'row' });
@@ -84,10 +84,10 @@
     box.style.top = clamp(state.y, innerHeight - 40) + 'px';
   }
   function save(patch) { Object.assign(state, patch); GM_setValue('state', state); render(); }
-  function toggle() { save({ open: !state.open }); }
+  function toggle() { if (state.open) { ta.value = ''; msg.textContent = ''; } save({ open: !state.open }); }
 
   miniBtn.onclick = function () { save({ mini: !state.mini }); };
-  closeBtn.onclick = function () { save({ open: false }); };
+  closeBtn.onclick = function () { ta.value = ''; msg.textContent = ''; save({ open: false }); };
   window.__gradeFill103 = toggle;
   addEventListener('keydown', function (e) {
     if (e.altKey && e.code === 'KeyG') { e.preventDefault(); toggle(); }
@@ -110,14 +110,13 @@
     }
   });
 
-  ta.value = GM_getValue('text', '');
-  ta.oninput = function () { GM_setValue('text', ta.value); };
-  clearBtn.onclick = function () { ta.value = ''; GM_setValue('text', ''); msg.textContent = '已清除。'; };
+  // 資安:成績只留在畫面記憶體,不寫入瀏覽器儲存空間
+  try { localStorage.removeItem(KEY + 'text'); } catch (e) {} // 清掉舊版留下的資料
+  clearBtn.onclick = function () { ta.value = ''; msg.textContent = '已清除。'; };
 
   GM_addValueChangeListener('state', function (k, o, v, remote) {
     if (remote) { state = Object.assign({}, DEF, v); render(); }
   });
-  GM_addValueChangeListener('text', function (k, o, v, remote) { if (remote) ta.value = v; });
 
   // ───── 記住使用者點過的欄位(含同網域框架)─────
   function isField(el) {
