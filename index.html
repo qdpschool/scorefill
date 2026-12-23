@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成績自動填入工具</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f8f7; --fg:#243036; --accent:#0f766e; --line:#c9dcd9; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#152022; --fg:#e4eeec; --line:#32494c; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.8; }
+  main { max-width:36em; margin:0 auto; padding:32px 20px; }
+  h1 { font-size:1.7rem; } h2 { font-size:1.15rem; border-top:1px solid var(--line); padding-top:20px; margin-top:28px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:700; }
+  code { border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>成績自動填入工具</h1>
+  <p>把座號和分數貼進懸浮視窗,自動填入成績系統。適用電腦版 Chrome、Edge。</p>
+
+  <h2>第一次使用(只需做一次)</h2>
+  <ol>
+    <li>按 <code>Ctrl+Shift+B</code>(Mac 為 <code>⌘+Shift+B</code>)顯示書籤列。</li>
+    <li>用滑鼠把下面的按鈕<strong>拖到書籤列</strong>。不需安裝任何東西。</li>
+  </ol>
+  <p><a class="btn" id="bm" href="#">成績填入</a></p>
+
+  <h2>每次填成績</h2>
+  <ol>
+    <li>開啟成績系統,點第一格成績欄,再點書籤列的「成績填入」。</li>
+    <li>貼上資料,按「開始填入」。格式為 <code>1,85</code>,或一行一個分數。</li>
+    <li>全部核對後,再按系統的儲存。</li>
+  </ol>
+  <p>換頁或重新整理後,再點一次書籤即可。用完請按「清除資料」。</p>
+<script>
+  var src = new URL('grade-fill.js', location.href).href;
+  var link = document.getElementById('bm');
+  link.href = "javascript:(function(){var s=document.createElement('script');s.src='" + src +
+    "?'+Date.now();s.onerror=function(){alert('載入失敗,此網站可能禁止外部程式')};document.body.appendChild(s)})();";
+  link.onclick = function (e) { e.preventDefault(); alert('請把按鈕拖到書籤列,再到成績系統點它。'); };
+</script>
+</main>
+</body>
+</html>
