@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         成績自動填入(懸浮視窗)
 // @namespace    grade-fill
-// @version      5.1
+// @version      5.2
 // @description  可拖曳、縮放、收合、關閉,各分頁同步的成績填入小視窗(Alt+G 開關)
 // @match        http://*/*
 // @match        https://*/*
@@ -57,7 +57,7 @@
   var head = h('div', { id: 'head' });
   var miniBtn = h('button', { title: '收合/展開' }, '–');
   var closeBtn = h('button', { title: '關閉 (Alt+G 重新開啟)' }, '×');
-  head.append(h('b', {}, '成績自動填入'), miniBtn, closeBtn);
+  head.append(h('b', {}, '成績自動填入 v5.2'), miniBtn, closeBtn);
   var body = h('div', { id: 'body' });
   var ta = h('textarea', { placeholder: '座號,分數(一行一位)\n1,85\n2,92.5\n\n或只貼分數,從點選的格子往下填' });
   var row = h('div', { 'class': 'row' });
@@ -144,7 +144,7 @@
     if (m) return parseInt(m[2], 10);
     return /^\d{1,2}$/.test(tok) ? parseInt(tok, 10) : null;
   }
-  function isScore(tok) { return /^\d+(\.\d+)?$/.test(tok); }
+  function isScore(tok) { return /^(\d+(\.\d+)?|\*)$/.test(tok); }
   function rowSeat(tr) {
     for (var i = 0; tr && i < tr.children.length; i++) {
       var t = (tr.children[i].textContent || '').trim();
@@ -229,7 +229,7 @@
         if (seat !== null && d.bySeat[seat] !== undefined) score = d.bySeat[seat];
         else if (seat !== null && d.noScore.indexOf(seat) === -1) skipped.push(seat);
       } else if (idx < d.seq.length) score = d.seq[idx++];
-      if (score !== null) { setVal(cur, score); filled++; }
+      if (score !== null) { setVal(cur, +score === 100 ? '*' : score); filled++; } // 系統規定 100 分輸入 *
       var last = !d.seatMode && idx >= d.seq.length;
       pressEnter(cur); // 最後一格也按 Enter,避免沒被系統記錄
       setTimeout(function () {
