@@ -21,7 +21,7 @@
   }
   if (!shouldShow()) return;
 
-  var DEF = { open: true, mini: false, x: 40, y: 60, w: 360, h: 420 };
+  var DEF = { open: true, mini: false, x: 40, y: 60, w: 360, h: 480 };
   var state = Object.assign({}, DEF, GM_getValue('state', {}));
   var target = null; // 最後點過的成績欄位
 
@@ -36,7 +36,7 @@
   var root = host.attachShadow({ mode: 'open' });
   root.appendChild(h('style', {}, [
     '*{box-sizing:border-box;font-family:sans-serif}',
-    '#box{position:fixed;z-index:2147483647;display:flex;flex-direction:column;background:#fff;color:#243036;border:2px solid #0f766e;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:hidden;resize:both;min-width:260px;min-height:300px;max-width:95vw;max-height:95vh;font-size:14px}',
+    '#box{position:fixed;z-index:2147483647;display:flex;flex-direction:column;background:#fff;color:#243036;border:2px solid #0f766e;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:hidden;resize:both;min-width:260px;min-height:380px;max-width:95vw;max-height:95vh;font-size:14px}',
     '#box.mini{resize:none;min-height:0;height:auto!important;width:220px!important}',
     '#box.mini #body{display:none}',
     '#head{display:flex;align-items:center;gap:4px;padding:6px 8px;background:#0f766e;color:#fff;cursor:move;user-select:none;touch-action:none}',
@@ -47,6 +47,7 @@
     '.row{display:flex;gap:8px}',
     '.row button{flex:1;border:0;border-radius:6px;padding:8px;cursor:pointer;background:#eee;color:#243036}',
     '.row #go{background:#0f766e;color:#fff}',
+    '#help{white-space:pre-wrap;line-height:1.5}',
     '#msg{white-space:pre-wrap;line-height:1.5;max-height:40%;overflow:auto}'
   ].join('\n')));
 
@@ -54,7 +55,7 @@
   var head = h('div', { id: 'head' });
   var miniBtn = h('button', { title: '收合/展開' }, '–');
   var closeBtn = h('button', { title: '關閉 (再點書籤可重新開啟)' }, '×');
-  head.append(h('b', {}, '成績自動填入 V1.03'), miniBtn, closeBtn);
+  head.append(h('b', {}, '成績自動填入 V1.04'), miniBtn, closeBtn);
   var body = h('div', { id: 'body' });
   var ta = h('textarea', { placeholder: '座號,分數(一行一位)\n1,85\n2,92.5\n\n或只貼分數,從點選的格子往下填' });
   var row = h('div', { 'class': 'row' });
@@ -62,7 +63,8 @@
   var clearBtn = h('button', {}, '清除資料');
   row.append(goBtn, clearBtn);
   var msg = h('div', { id: 'msg' }, '請先點一下第一格成績欄位,再按「開始填入」。');
-  body.append(ta, row, msg);
+  var help = h('div', { id: 'help' }, '兩種貼法都可以：\n①「座號,分數」一行一位（照座號填）\n② 只有分數、一行一個（從你點的那格往下依序填）');
+  body.append(help, ta, row, msg);
   box.append(head, body);
   root.appendChild(box);
   // 移除舊版懸浮視窗,避免誤用舊版
