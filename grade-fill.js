@@ -133,8 +133,8 @@
 
   // ───── 解析與填入(沿用 v4.3 邏輯)─────
   function norm(s) {
-    return s.replace(/[0-9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-      .replace(/./g, '.').replace(/,/g, ',');
+    return s.replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/\uFF0E/g, '.').replace(/\uFF0C/g, ',');
   }
   function parseSeat(tok) {
     var m = tok.match(/(\d{1,3})-(\d{1,2})$/);
